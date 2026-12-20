@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Pocket Putt Neon</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23062b22%27%20stroke%3D%27%232ef2d5%27%20stroke-width%3D%274%27%2F%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2746%27%20r%3D%278%27%20fill%3D%27%23030912%27%20stroke%3D%27%23fbbf24%27%20stroke-width%3D%273%27%2F%3E%3Cline%20x1%3D%2734%27%20y1%3D%2746%27%20x2%3D%2734%27%20y2%3D%2714%27%20stroke%3D%27%23fef3c7%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpolygon%20points%3D%2734%2C14%2054%2C21%2034%2C28%27%20fill%3D%27%23fb3778%27%2F%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2745%27%20r%3D%276%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E"
+    />
+    <!-- Official YouTube Playables SDK v1 (MUST be first script in <head>; never overwrite window.ytgame) -->
+    <script src="https://www.youtube.com/game_api/v1"></script>
+    <script type="module" crossorigin src="./assets/index-BMLL_Iit.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cgc58XFy.css">
+  </head>
+  <body>
+    <div id="app" data-layout="landscape">
+      <div id="game-canvas-host" aria-label="Pocket Putt Neon putting green">
+        <canvas id="game-canvas"></canvas>
+      </div>
+
+      <div id="hud-root">
+        <!-- Unified Responsive Top HUD (single source of truth for all data-testid controls & stats) -->
+        <header class="hud-top" aria-label="Game status and controls">
+          <div class="hud-brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-name">POCKET PUTT <span class="brand-accent">NEON</span></span>
+            <span class="tour-chip" id="hud-tour-badge">TOUR 1</span>
+          </div>
+
+          <div class="hud-stats" role="status" aria-live="polite">
+            <div class="stat-pill">
+              <span class="stat-label">HOLE</span>
+              <strong class="stat-value" id="hud-hole" data-testid="hole-indicator">1/9 · P2</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">STROKE</span>
+              <strong class="stat-value" id="hud-strokes" data-testid="stroke-count">0</strong>
+            </div>
+            <div class="stat-pill stat-pill--accent">
+              <span class="stat-label">SCORE</span>
+              <strong class="stat-value stat-value--cyan" id="hud-score" data-testid="score">0</strong>
+            </div>
+            <div class="stat-pill stat-pill--gold">
+              <span class="stat-label">BEST</span>
+              <strong class="stat-value stat-value--gold" id="hud-best" data-testid="best-score">0</strong>
+            </div>
+          </div>
+
+          <div class="hud-controls">
+            <span class="pill-status" id="hud-audio-status" data-testid="audio-status">SFX ON</span>
+            <button
+              type="button"
+              class="pill-btn"
+              id="btn-bgm"
+              data-testid="bgm-btn"
+              aria-label="Toggle ambient music"
+            >
+              BGM OFF
+            </button>
+            <button
+              type="button"
+              class="pill-btn pill-btn--icon"
+              id="btn-pause"
+              data-testid="pause-btn"
+              aria-label="Pause game"
+            >
+              ❚❚
+            </button>
+          </div>
+        </header>
+
+        <!-- Desktop-Only Left Wing: Hole Info & Controls Guide (no duplicate testids) -->
+        <aside class="desktop-wing desktop-wing--left" aria-label="Hole details and controls">
+          <div class="glass-panel">
+            <div class="panel-kicker" id="side-hole-num">HOLE 1 OF 9</div>
+            <h2 class="panel-hole-title" id="side-hole-name">Neon Welcome</h2>
+            <p class="panel-hole-sub" id="side-hole-sub">Clean emerald opening putt</p>
+            <div class="par-strip">
+              <span>PAR <strong id="side-par">2</strong></span>
+              <span>MAX <strong id="side-max-strokes">6</strong></span>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-kicker">ARCADE SCORING</div>
+            <ul class="mini-table">
+              <li><span>Hole in One</span><strong class="text-gold">+500</strong></li>
+              <li><span>Eagle</span><strong class="text-cyan">+400</strong></li>
+              <li><span>Birdie</span><strong class="text-mint">+300</strong></li>
+              <li><span>Par</span><strong>+200</strong></li>
+              <li><span>Bogey / +</span><strong class="text-muted">+100 / +50</strong></li>
+            </ul>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-kicker">CONTROLS</div>
+            <ul class="mini-table">
+              <li><span>Slingshot</span><strong>Drag &amp; Release</strong></li>
+              <li><span>Aim</span><strong>← → / A D</strong></li>
+              <li><span>Power</span><strong>↑ ↓ / W S</strong></li>
+              <li><span>Putt</span><strong>Space / Enter</strong></li>
+              <li><span>Pause</span><strong>P / Esc</strong></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Desktop-Only Right Wing: Live 9-Hole Scorecard (no duplicate testids) -->
+        <aside class="desktop-wing desktop-wing--right" aria-label="9-hole tour scorecard">
+          <div class="glass-panel">
+            <div class="panel-head-row">
+              <span class="panel-kicker">TOUR SCORECARD</span>
+              <span class="panel-badge" id="side-tour-label">TOUR 1</span>
+            </div>
+            <div id="scorecard-grid" class="scorecard-grid"></div>
+            <div class="scorecard-footer">
+              <div>
+                <span class="sc-foot-label">STROKES</span>
+                <strong id="side-total-strokes">0</strong>
+              </div>
+              <div>
+                <span class="sc-foot-label">COURSE PAR</span>
+                <strong id="side-course-par">29</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Mobile Portrait Bottom Progress & Hint Strip -->
+        <footer class="hud-portrait-bottom" aria-label="Hole progress">
+          <div class="portrait-progress-bar">
+            <div id="portrait-hole-dots" class="hole-dots"></div>
+            <span class="portrait-hint" id="portrait-hole-label">Hole 1 · Drag back to putt</span>
+          </div>
+        </footer>
+
+        <!-- Floating Live Hole Result Toast Banner -->
+        <div
+          id="hole-banner"
+          class="floating-banner"
+          data-testid="hole-banner"
+          aria-live="polite"
+        ></div>
+
+        <!-- Title / Start Overlay -->
+        <section id="overlay-title" class="modal-backdrop is-open" data-testid="title-overlay">
+          <div class="modal-card modal-card--title">
+            <div class="modal-kicker">MIDNIGHT NEON PUTTING CLUB</div>
+            <h1 class="modal-title">POCKET PUTT <span>NEON</span></h1>
+            <p class="modal-desc">
+              Pull back to aim with real-time wall bounce previews across <strong>9 neon holes</strong>.
+              Master banked corners, turbo chevrons, plasma sand, and sliding laser gates!
+            </p>
+            <div class="title-best-pill">
+              <span>BEST SCORE</span>
+              <strong id="title-best-value">0</strong>
+            </div>
+            <button type="button" id="btn-play" class="cta-btn" data-testid="play-btn">
+              TEE OFF
+            </button>
+            <div class="modal-foot-hint">Drag back anywhere to putt · or ← → ↑ ↓ + Space</div>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section id="overlay-pause" class="modal-backdrop" data-testid="pause-overlay">
+          <div class="modal-card">
+            <div class="modal-kicker" id="pause-kicker">PAUSED</div>
+            <h2 class="modal-title" id="pause-title">CLUB <span>PAUSE</span></h2>
+            <p id="pause-subtext" class="modal-desc">Take a breath on the emerald green</p>
+            <div class="modal-actions" id="pause-actions">
+              <button type="button" id="btn-resume" class="cta-btn" data-testid="resume-btn">
+                RESUME
+              </button>
+              <button type="button" id="btn-replay" class="secondary-btn" data-testid="replay-btn">
+                RESTART TOUR
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tour Clear Celebratory Overlay (seamlessly rolls into Tour 2+) -->
+        <section id="overlay-tour" class="modal-backdrop" data-testid="tour-overlay">
+          <div class="modal-card modal-card--tour">
+            <div class="modal-kicker modal-kicker--gold">9-HOLE TOUR COMPLETE</div>
+            <h2 class="modal-title" id="tour-clear-title">TOUR 1 <span>CLEARED!</span></h2>
+            <div class="tour-stats-grid">
+              <div class="tour-stat">
+                <span>SCORE</span>
+                <strong id="tour-final-score" class="text-cyan">0</strong>
+              </div>
+              <div class="tour-stat">
+                <span>STROKES</span>
+                <strong id="tour-final-strokes">0</strong>
+              </div>
+              <div class="tour-stat">
+                <span>BEST</span>
+                <strong id="tour-final-best" class="text-gold">0</strong>
+              </div>
+            </div>
+            <p class="modal-desc" id="tour-next-note">
+              Score carries over! Rolling straight into Tour 2…
+            </p>
+            <button type="button" id="btn-next-tour" class="cta-btn" data-testid="next-tour-btn">
+              START TOUR 2
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </body>
+</html>
